@@ -15,6 +15,13 @@ import {
 // Toggle to re-enable the price simulator (hidden: CAF aids & tax credit
 // are not available for micro-entreprise structures).
 const showSimulator = false;
+
+// Pricing — single source of truth. Also injected into the simulator
+// script via a data attribute below.
+const HOURLY_RATE = 14;
+const VACATION_DAY_RATE = 140;
+
+const formatEuro = (n: number) => `${n.toFixed(2).replace(".", ",")} €`;
 ---
 
 <BaseLayout
@@ -71,7 +78,7 @@ const showSimulator = false;
                 >
               </td>
               <td class="py-4 pl-4 text-right font-bold text-primary text-lg"
-                >18,00 €</td
+                >{formatEuro(HOURLY_RATE)}</td
               >
             </tr>
             <tr>
@@ -97,7 +104,7 @@ const showSimulator = false;
                 >
               </td>
               <td class="py-4 pl-4 text-right font-bold text-primary text-lg"
-                >180,00 €</td
+                >{formatEuro(VACATION_DAY_RATE)}</td
               >
             </tr>
             <tr>
@@ -133,7 +140,10 @@ const showSimulator = false;
 
   {showSimulator && (
   <!-- Section 2: Price Simulator -->
-  <section class="relative pt-8 md:pt-12 pb-16 md:pb-24 overflow-hidden">
+  <section
+    class="relative pt-8 md:pt-12 pb-16 md:pb-24 overflow-hidden"
+    data-hourly-rate={HOURLY_RATE}
+  >
     <div class="absolute top-16 right-[8%] hidden md:block">
       <Doodle
         type="spiral"
@@ -331,7 +341,7 @@ const showSimulator = false;
                   >Taux horaire</span
                 >
                 <span id="result-hourly-rate" class="font-bold text-text"
-                  >18,00 €/h</span
+                  >14,00 €/h</span
                 >
               </div>
 
@@ -445,7 +455,15 @@ const showSimulator = false;
   // ========================================================
 
   // --- Configurable rates (update these as needed) ---
-  const BASE_HOURLY_RATE = 18.0;
+  // BASE_HOURLY_RATE is injected from the Astro frontmatter via a data
+  // attribute on the simulator section, so the rate stays defined in
+  // exactly one place. Falls back to 14 if the attribute is missing
+  // (e.g. when the simulator is hidden — the script bails out anyway).
+  const BASE_HOURLY_RATE = Number(
+    document
+      .querySelector<HTMLElement>("[data-hourly-rate]")
+      ?.dataset.hourlyRate,
+  ) || 14;
   const EXTRA_CHILD_RATE_INCREASE = 0.2; // +20% per child from the 3rd
   const FREE_CHILDREN_THRESHOLD = 2;
 
