@@ -31,6 +31,13 @@ import photo03 from "../assets/images/photo-03.png";
 const testimonials = [
   {
     quote:
+      "Nous recommandons Julie les yeux fermés ! Depuis septembre, Julie accompagne nos deux enfants de 3 et 6 ans et nous sommes ravis de l'avoir à nos côtés. Elle a su s'adapter très facilement à notre organisation familiale, mais aussi aux personnalités, aux âges et aux besoins de chacun de nos enfants. Une belle relation de confiance s'est installée très rapidement avec nos garçons. Julie est une personne attentionnée, bienveillante et pleine d'idées ! Elle sait proposer de nombreuses activités créatives, ludiques et éducatives, toujours adaptées à l'âge et aux envies des enfants. Nous apprécions particulièrement son investissement, sa capacité d'adaptation et sa gentillesse au quotidien. C'est tellement précieux de pouvoir confier ses enfants à une personne en qui l'on a pleinement confiance. Nous la remercions sincèrement pour tout ce qu'elle leur apporte et la recommandons chaleureusement à toutes les familles qui recherchent une nounou de confiance !",
+    name: "Laura, maman de 2 garçons",
+    initial: "L",
+    type: "parent" as const,
+  },
+  {
+    quote:
       "Julie a gardé nos deux enfants pendant près d'un an et nous avons été très satisfaits. Elle était ponctuelle, organisée et savait s'adapter à nos horaires qui changeaient souvent. Les enfants étaient toujours contents quand elle arrivait, c'était le meilleur indicateur pour nous.",
     name: "Sophie, maman de 2 enfants",
     initial: "S",
@@ -388,7 +395,10 @@ const testimonials = [
             <!-- Quote card -->
             <div class="relative bg-cream/50 rounded-card p-8 md:p-10 mb-8">
               <span class="absolute -top-4 left-6 text-6xl text-secondary/20 font-display leading-none">&laquo;</span>
-              <blockquote class="text-lg md:text-xl italic leading-relaxed text-text-light relative z-10">
+              <blockquote class:list={[
+                "italic leading-relaxed text-text-light relative z-10",
+                t.quote.length > 600 ? "text-base md:text-lg" : "text-lg md:text-xl",
+              ]}>
                 {t.quote}
               </blockquote>
               <span class="absolute -bottom-4 right-6 text-6xl text-secondary/20 font-display leading-none">&raquo;</span>
